@@ -99,6 +99,8 @@ class FakeIrc:
         self.conn.send((line + "\r\n").encode("utf-8"))
 
     def drop(self):
+        # shutdown sends the FIN right away, a plain close does not on Linux while recv still waits in the other thread
+        self.conn.shutdown(socket.SHUT_RDWR)
         self.conn.close()
 
 
