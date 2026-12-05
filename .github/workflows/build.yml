@@ -1,0 +1,26 @@
+name: Build Script
+
+# The workflow will run on every push and pull request to the repository
+on:
+  workflow_dispatch:
+  push:
+  pull_request:
+    branches: ["main"]
+  schedule:
+    - cron:  '0 0 1 * *'
+
+jobs:
+  build-script:
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v4
+    - name: Set up Python
+      uses: actions/setup-python@v5
+      with:
+        python-version: '3.x'
+    - name: Check Python syntax errors
+      run: python -m py_compile ircRelay.py tests/test_relay.py
+    - name: Run tests
+      run: python tests/test_relay.py
