@@ -65,7 +65,7 @@ CASES = {
             ('2026-12-05 20:00:06 broadcast: print "^1Dirk^7 timed out\\n"', "\x0304Dirk\x0f disconnected"),
         ],
         "say": [
-            ("Hällo", "say ^7bob: ^2Haello"),
+            ("Hällo", "say ^7bob: ^2Hällo"),
         ],
     },
     "WoP": {
@@ -116,7 +116,7 @@ CASES = {
             ("^2Neo^7 disconnected", "\x0303Neo\x0f disconnected"),
         ],
         "say": [
-            ('Hällo "you";x', 'set wfrelay "say ^7bob: ^2Haello \'you\',x;"'),
+            ('Hällo "you";x', 'set wfrelay "say ^7bob: ^2Hällo \'you\',x;"'),
         ],
     },
     "QuakeLive": {
@@ -150,16 +150,16 @@ CASES = {
         "rcon": "bf1942",
         "logDir": True,
         "catchup": [
-            '<bf:event name="createPlayer"timestamp="1.0"><bf:param type="int" name="player_id">5</bf:param><bf:param type="string" name="name">Old</bf:param><bf:param type="bool" name="is_ai">0</bf:param></bf:event>',
-            '<bf:event name="chat"timestamp="1.0"><bf:param type="int" name="player_id">5</bf:param><bf:param type="string" name="text">said before the start</bf:param></bf:event>',
+            '<bf:event name="createPlayer" timestamp="1.0"><bf:param type="int" name="player_id">5</bf:param><bf:param type="string" name="name">Old</bf:param><bf:param type="bool" name="is_ai">0</bf:param></bf:event>',
+            '<bf:event name="chat" timestamp="1.0"><bf:param type="int" name="player_id">5</bf:param><bf:param type="string" name="text">said before the start</bf:param></bf:event>',
         ],
         "log": [
-            ('<bf:event name="createPlayer"timestamp="1.0"><bf:param type="int" name="player_id">1</bf:param><bf:param type="string" name="name">Dirk</bf:param><bf:param type="bool" name="is_ai">0</bf:param></bf:event>', "Dirk\x0f connected"),
-            ('<bf:event name="createPlayer"timestamp="1.0"><bf:param type="int" name="player_id">2</bf:param><bf:param type="string" name="name">Bot</bf:param><bf:param type="bool" name="is_ai">1</bf:param></bf:event>', None),
-            ('<bf:event name="chat"timestamp="1.0"><bf:param type="int" name="player_id">1</bf:param><bf:param type="string" name="text">hello &amp; you</bf:param></bf:event>', "Dirk\x0f: hello & you"),
-            ('<bf:event name="chat"timestamp="1.0"><bf:param type="int" name="player_id">2</bf:param><bf:param type="string" name="text">I am a bot</bf:param></bf:event>', None),
-            ('<bf:event name="chat"timestamp="1.0"><bf:param type="int" name="player_id">5</bf:param><bf:param type="string" name="text">still here</bf:param></bf:event>', "Old\x0f: still here"),
-            ('<bf:event name="disconnectPlayer"timestamp="1.0"><bf:param type="int" name="player_id">1</bf:param></bf:event>', "Dirk\x0f disconnected"),
+            ('<bf:event name="createPlayer" timestamp="1.0"><bf:param type="int" name="player_id">1</bf:param><bf:param type="string" name="name">Dirk</bf:param><bf:param type="bool" name="is_ai">0</bf:param></bf:event>', "Dirk\x0f connected"),
+            ('<bf:event name="createPlayer" timestamp="1.0"><bf:param type="int" name="player_id">2</bf:param><bf:param type="string" name="name">Bot</bf:param><bf:param type="bool" name="is_ai">1</bf:param></bf:event>', None),
+            ('<bf:event name="chat" timestamp="1.0"><bf:param type="int" name="player_id">1</bf:param><bf:param type="string" name="text">tr<bf:nonprint>246</bf:nonprint>t &amp; you</bf:param></bf:event>', "Dirk\x0f: tröt & you"),
+            ('<bf:event name="chat" timestamp="1.0"><bf:param type="int" name="player_id">2</bf:param><bf:param type="string" name="text">I am a bot</bf:param></bf:event>', None),
+            ('<bf:event name="chat" timestamp="1.0"><bf:param type="int" name="player_id">5</bf:param><bf:param type="string" name="text">still here</bf:param></bf:event>', "Old\x0f: still here"),
+            ('<bf:event name="disconnectPlayer" timestamp="1.0"><bf:param type="int" name="player_id">1</bf:param></bf:event>', "Dirk\x0f disconnected"),
         ],
         "say": [
             ('Hällo "you"', 'game.sayAll "bob: Hällo \'you\'"'),
