@@ -47,6 +47,7 @@ Everything else, like the IRC connection, reconnecting, the tag filter and the i
 
 ```python
 #!/usr/bin/env python3
+import re
 from ircRelay import IrcRelay
 
 class WopRelay(IrcRelay):
@@ -56,13 +57,12 @@ class WopRelay(IrcRelay):
     ircNick = "MyGame-WoP"
     ircPrefix = "[WoP]-"
     logFile = "/home/wop/.padman/wop/qconsole.log"
+    logCatchup = True
     rconPort = 27980
     rconPass = "secret"
     sayCommand = "ssay "
-
-    async def log_parse(self, line, catchup=False):
-        if line.startswith("server:"): return
-        await super().log_parse(line, catchup)
+    bots = ["server"]
+    regexLogSay = re.compile('^(?P<player>[^\x19]+)\\^7\x19: (?P<text>.*)')
 
 if __name__ == "__main__":
     WopRelay().run()
@@ -75,7 +75,8 @@ The methods you will most likely override:
 | `game_say(username, text)` | Sends an IRC message into the game: `sayCommand` + `sayFormat`, split after `sayLength` bytes. |
 | `irc_message(username, text)` | Called for every IRC message that passed ignore list and tag filter. Translates umlauts and calls `game_say`. |
 | `irc_event(kind, player, text, team)` | Sends a game event into the IRC channel, e.g. `connected` or `say`. |
-| `log_parse(line, catchup)` | Parses one log line and calls `irc_event`. `catchup` lines are old and only used to learn bots. |
+| `log_parse(line, catchup)` | Parses one log line with the `regexLog` values and calls `irc_event`. `catchup` lines are old and only used to learn bots. |
+| `log_event(event)` | Translates the event of a join or leave with `eventTranslation`. |
 | `log_task()` | Follows `logFile` (also after a rotation) or receives the log on UDP `logPort`. |
 | `rcon_open()`, `rcon_login()`, `rcon_read()`, `rcon_received(text)`, `rcon_write(data)`, `rcon_close()` | Quake 3 style RCon via UDP. Override them for TCP or other protocols. |
 | `rcon_format(cmd, challenge)` | Builds the RCon packet. |
@@ -113,6 +114,11 @@ The value for `debugMode` can be between 0 and 4, depending on how much informat
 | `bots` | list |  | Players that are known bots from the start. Their chat, joins and leaves are not sent. |
 | `colorTranslation` | dict | Quake `^0` to `^7` | Game color codes and their IRC color. |
 | `teamColors` | dict |  | Optional. Team names from the log and their IRC color. |
+| `eventTranslation` | dict |  | Optional. Events of joins and leaves from the log (in upper case) and the text sent instead. If set, other events are not sent. |
+| `regexLogPrefix` | regex |  | Optional. Removed from the start of every log line first, e.g. a timestamp. |
+| `regexLogSay` | regex | Quake 3 `say:` | Chat in the log, with the groups `player` and `text` (and optional `team`). |
+| `regexLogJoinLeave` | regex | Quake 3 `broadcast:` | Joins and leaves in the log, with the groups `player` and `event` (and optional `team`). |
+| `regexLogBot` | regex | Quake 3 `skill` | Log line that marks a player as bot, with the group `player`. |
 
 ### Messages for a specific game
 
@@ -125,7 +131,7 @@ without the tag, a message with any other tag is not passed at all. Messages wit
 
 `python tests/test_relay.py` tests the base class with a fake IRC server, a fake RCon and a fake log.
 `python tests/test_relay.py path/to/implementation.py` tests your own implementation, if `tests/test_relay.py`
-has test cases for its `gameName`.
+has test cases for its `gameName`. The test of an implementation with ZeroMQ (Quake Live) needs `pyzmq`.
 
 ## License
 

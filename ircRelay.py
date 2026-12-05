@@ -44,6 +44,7 @@ class IrcRelay:
     umlauts = True
     bots = []
     teamColors = {}
+    eventTranslation = {}
     colorTranslation = {
         "^0": "\x03" + "14",
         "^1": "\x03" + "04",
@@ -66,6 +67,8 @@ class IrcRelay:
 
     # Log parsing: the default is Quake 3, the GoldSrc variants are below
     # named groups: player, text, event, team, id (id "BOT" marks a bot)
+    # regexLogPrefix is removed from every line first, e.g. a timestamp
+    regexLogPrefix = None
     regexLogSay = re.compile('^say: (?P<player>[^:]+): (?P<text>.*)', re.IGNORECASE)
     regexLogJoinLeave = re.compile('^broadcast: print "(?P<player>[^ ]+) (?P<event>.*)\\\\n"', re.IGNORECASE)
     regexLogBot = re.compile('^ClientUserinfoChanged: [0-9]+ n\\\\(?P<player>[^\\\\]+)\\\\.+\\\\skill\\\\.+', re.IGNORECASE)
@@ -383,6 +386,8 @@ class IrcRelay:
 
     # Parser for a Log line, catchup means the line is old and only used to learn
     async def log_parse(self, line, catchup=False):
+        if self.regexLogPrefix:
+            line = self.regexLogPrefix.sub("", line, count=1)
         if self.logPort:
             matchSay = self.regexGoldSrcSay.search(line)
             matchJoinLeave = self.regexGoldSrcJoinLeave.search(line)
@@ -399,7 +404,14 @@ class IrcRelay:
             await self.irc_event("say", matchSay.group("player"), matchSay.group("text"), self.group(matchSay, "team"))
 
         if matchJoinLeave and not self.is_bot(matchJoinLeave):
-            await self.irc_event(matchJoinLeave.group("event"), matchJoinLeave.group("player"), None, self.group(matchJoinLeave, "team"))
+            event = self.log_event(matchJoinLeave.group("event"))
+            if event:
+                await self.irc_event(event, matchJoinLeave.group("player"), None, self.group(matchJoinLeave, "team"))
+
+    # Translating a join or leave event with eventTranslation (keys in upper case), unknown events are dropped
+    def log_event(self, event):
+        if not self.eventTranslation: return event
+        return self.eventTranslation.get(event.upper())
 
     def is_bot(self, match):
         if self.group(match, "id") == "BOT": return True
