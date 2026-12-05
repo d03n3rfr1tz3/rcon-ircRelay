@@ -79,6 +79,7 @@ CASES = {
             ("server^7\x19: from the console", None),
             ('broadcast: print "Padbot^7 entered the game\\n"', None),
             ('broadcast: print "^1Dirk^7 connected\\n"', "\x0304Dirk\x0315\x0f connected"),
+            ('broadcast: print "Red hit the pointlimit.\\n"', None),
         ],
         "say": [
             ("Hällo", "ssay ^7bob: ^2Haello"),
@@ -124,13 +125,13 @@ CASES = {
         "log": [
             ('broadcast: print "^1Dirk^7 connected\\n"', None),
             ("^1Dirk connected with Steam ID 76561198000000000", "\x0304Dirk\x0315\x0f connected"),
-            ("^1Dirk^7: hello ^3you", "\x0304Dirk\x0f: hello \x0308you"),
+            ("^1Dirk^7\x19: hello ^3you", "\x0304Dirk\x0f: hello \x0308you"),
             ('broadcast: print "Anarki^7 connected\\n"', None),
-            ("Anarki^7: I am a bot", None),
+            ("Anarki^7\x19: I am a bot", None),
             ('broadcast: print "^1Dirk^7 disconnected\\n"', "\x0304Dirk\x0315\x0f disconnected"),
         ],
         "say": [
-            ("Hällo", "say ^7bob: ^2Haello"),
+            ("Hällo", "say ^7bob: ^2Hällo"),
         ],
     },
     "Soldat": {

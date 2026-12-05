@@ -70,7 +70,7 @@ class IrcRelay:
     # regexLogPrefix is removed from every line first, e.g. a timestamp
     regexLogPrefix = None
     regexLogSay = re.compile('^say: (?P<player>[^:]+): (?P<text>.*)', re.IGNORECASE)
-    regexLogJoinLeave = re.compile('^broadcast: print "(?P<player>[^ ]+) (?P<event>.*)\\\\n"', re.IGNORECASE)
+    regexLogJoinLeave = re.compile('^broadcast: print "(?P<player>[^ ]+\\^7) (?P<event>.*)\\\\n"', re.IGNORECASE)
     regexLogBot = re.compile('^ClientUserinfoChanged: [0-9]+ n\\\\(?P<player>[^\\\\]+)\\\\.+\\\\skill\\\\.+', re.IGNORECASE)
     regexGoldSrcSay = re.compile(': "(?P<player>[^<]+)<[0-9]+><(?P<id>[a-z0-9_:]+)><(?P<team>[a-z]*)>" say "(?P<text>.*)"', re.IGNORECASE)
     regexGoldSrcJoinLeave = re.compile(': "(?P<player>[^<]+)<[0-9]+><(?P<id>[a-z0-9_:]+)><(?P<team>[a-z]*)>" (?P<event>connected|disconnected|was kicked)', re.IGNORECASE)
